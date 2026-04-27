@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avatare-ai-toolkit"
+version = "0.1.0"
+description = "University admission management backend"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn==0.32.1",
+  "SQLAlchemy==2.0.36",
+  "PyMySQL==1.1.1",
+  "alembic==1.14.0",
+  "pydantic-settings==2.7.0",
+  "email-validator==2.2.0"
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.alembic]
+script_location = "alembic"
