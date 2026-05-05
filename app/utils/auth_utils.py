@@ -68,13 +68,9 @@ def _urlsafe_unb64(value: str) -> bytes:
 def create_access_token(user: User, role_name: str) -> str:
     now = datetime.now(UTC)
     expiry_minutes = settings.access_token_expire_minutes or 60
+    _ = role_name
     payload = {
-        "sub": user.id,
-        "email": user.email,
-        "full_name": user.full_name,
-        "role_id": user.role_id,
-        "role_name": role_name,
-        "is_active": user.is_active,
+        "sub": user.uuid,
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(minutes=expiry_minutes)).timestamp()),
     }
@@ -124,7 +120,7 @@ def decode_access_token(token: str) -> dict[str, Any]:
 
 def serialize_user(user: User) -> dict[str, Any]:
     return {
-        "id": user.id,
+        "uuid": user.uuid,
         "full_name": user.full_name,
         "email": user.email,
         "role_id": user.role_id,

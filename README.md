@@ -1,4 +1,4 @@
-# Avatare AI Toolkit - University Admission Backend
+# Education UK - University Admission Backend
 
 ## UV environment setup
 

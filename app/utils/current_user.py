@@ -17,11 +17,11 @@ def get_current_user(
         raise HTTPException(status_code=401, detail="Authorization token missing")
 
     payload = decode_access_token(credentials.credentials)
-    user = db.query(User).filter(User.id == payload.get("sub")).first()
+    user = db.query(User).filter(User.uuid == payload.get("sub")).first()
     if user is None:
         raise HTTPException(status_code=401, detail="User not found for token")
 
-    payload["id"] = user.id
+    payload["uuid"] = user.uuid
     payload["email"] = user.email
     payload["full_name"] = user.full_name
     payload["role_id"] = user.role_id

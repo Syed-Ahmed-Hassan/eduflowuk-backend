@@ -42,7 +42,7 @@ def signup_user_service(request, db: Session, current_user: dict | None = None):
         "access_token": token,
         "token_type": "bearer",
         "current_user": user_data,
-        "invited_by": current_user.get("id") if current_user else None,
+        "invited_by": current_user.get("uuid") if current_user else None,
     }
 
 
@@ -69,7 +69,7 @@ def login_user_service(request, db: Session):
 
 
 def get_all_users_service(user_info: dict, db: Session, page: int = 1, limit: int = 10, search: str | None = None):
-    if user_info.get("role_name") != "university_admin":
+    if user_info.get("role_id") != 1:
         raise HTTPException(status_code=403, detail="Only university_admin can access user list")
 
     page = max(page, 1)
@@ -81,7 +81,7 @@ def get_all_users_service(user_info: dict, db: Session, page: int = 1, limit: in
         query = query.filter(or_(User.full_name.ilike(term), User.email.ilike(term)))
 
     total = query.count()
-    users = query.order_by(User.id.desc()).offset((page - 1) * limit).limit(limit).all()
+    users = query.order_by(User.created_at.desc()).offset((page - 1) * limit).limit(limit).all()
 
     return {
         "status": True,
@@ -93,13 +93,13 @@ def get_all_users_service(user_info: dict, db: Session, page: int = 1, limit: in
     }
 
 
-def get_user_details_service(user_id: int, db: Session, user_info: dict):
-    user = db.query(User).options(joinedload(User.role)).filter(User.id == user_id).first()
+def get_user_details_service(uuid: str, db: Session, user_info: dict):
+    user = db.query(User).options(joinedload(User.role)).filter(User.uuid == uuid).first()
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
 
-    is_owner = user.id == user_info.get("id")
-    is_admin = user_info.get("role_name") == "university_admin"
+    is_owner = user.uuid == user_info.get("uuid")
+    is_admin = user_info.get("role_id") == 1
     if not (is_owner or is_admin):
         raise HTTPException(status_code=403, detail="Not allowed to view this user")
 

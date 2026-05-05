@@ -30,7 +30,7 @@ def login_user(request: LoginRequest, db: Session = Depends(get_db)):
     return login_user_service(request, db)
 
 
-@router.get("/get_all_users")
+@router.get("/get_all_auth_users")
 def get_all_users(
     page: int = 1,
     limit: int = 10,
@@ -43,10 +43,10 @@ def get_all_users(
     return get_all_users_service(user_info, db, page, limit, search)
 
 
-@router.get("/get_user_details/{user_id}")
+@router.get("/get_auth_details")
 def get_user_details(
-    user_id: int,
+    uuid: str,
     db: Session = Depends(get_db),
     user_info: dict = Depends(get_current_user),
 ):
-    return get_user_details_service(user_id, db, user_info)
+    return get_user_details_service(uuid, db, user_info)

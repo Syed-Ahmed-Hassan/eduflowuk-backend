@@ -20,7 +20,7 @@ class LoginRequest(BaseModel):
 
 
 class UserOut(BaseModel):
-    id: int
+    uuid: str
     full_name: str
     email: EmailStr
     role_id: int
