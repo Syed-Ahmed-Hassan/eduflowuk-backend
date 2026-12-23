@@ -27,7 +27,8 @@ def get_current_user(
     payload["role_id"] = user.role_id
     payload["role_name"] = user.role.role_name if user.role else payload.get("role_name")
     payload["is_active"] = user.is_active
-    return payload 
+    payload["email_verified"] = bool(getattr(user, "email_verified", False))
+    return payload
 
 
 def get_current_user_optional(

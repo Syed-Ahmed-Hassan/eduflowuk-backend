@@ -13,6 +13,9 @@ class AccommodationCreate(BaseModel):
     price_max: Decimal | None = None
     facilities: dict[str, Any] | list[Any] | None = None
     is_available: bool | None = None
+    campus: str | None = None
+    price_period: Literal['week'] | None = None
+    contract_weeks: int | None = None
 
 class AccommodationUpdate(BaseModel):
     university_id: int | None = None
@@ -23,6 +26,9 @@ class AccommodationUpdate(BaseModel):
     price_max: Decimal | None = None
     facilities: dict[str, Any] | list[Any] | None = None
     is_available: bool | None = None
+    campus: str | None = None
+    price_period: Literal['week'] | None = None
+    contract_weeks: int | None = None
 
 class AccommodationOut(BaseModel):
     id: int

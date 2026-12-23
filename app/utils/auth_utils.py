@@ -13,16 +13,40 @@ from app.models.database_model import User, UserRole
 from app.settings import settings
 
 DEFAULT_ROLES = [
-    {"role_name": "university_admin", "description": "University admin"},
-    {"role_name": "student", "description": "Student user"},
+    {"id": 1, "role_name": "university_admin", "description": "University admin"},
+    {"id": 2, "role_name": "student", "description": "Student user"},
+    {"id": 3, "role_name": "platform_admin", "description": "Platform admin"},
 ]
 
 
+def _normalized_role_name(role_name: str) -> str:
+    return role_name.strip().lower().replace(" ", "_")
+
+
 def ensure_default_roles(db: Session) -> None:
+    existing_roles = db.query(UserRole).all()
+    existing_ids = {role.id for role in existing_roles}
+    existing_names = {_normalized_role_name(role.role_name) for role in existing_roles}
+
+    aliases = {
+        "university_admin": {"university_admin"},
+        "student": {"student"},
+        "platform_admin": {"platform_admin"},
+    }
+
     for role_seed in DEFAULT_ROLES:
-        existing = db.query(UserRole).filter(UserRole.role_name == role_seed["role_name"]).first()
-        if existing is None:
-            db.add(UserRole(**role_seed))
+        names = aliases[role_seed["role_name"]]
+        if existing_names.intersection(names):
+            continue
+        payload = {
+            "role_name": role_seed["role_name"],
+            "description": role_seed["description"],
+        }
+        if role_seed["id"] not in existing_ids:
+            payload["id"] = role_seed["id"]
+        db.add(UserRole(**payload))
+        existing_ids.add(role_seed["id"])
+        existing_names.add(role_seed["role_name"])
     db.commit()
 
 
@@ -126,5 +150,6 @@ def serialize_user(user: User) -> dict[str, Any]:
         "role_id": user.role_id,
         "role_name": user.role.role_name if user.role else "",
         "is_active": user.is_active,
+        "email_verified": bool(getattr(user, "email_verified", False)),
         "created_at": user.created_at,
     }

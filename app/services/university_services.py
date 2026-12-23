@@ -2,10 +2,12 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from app.models.database_model import University
+from app.utils.permissions import require_platform_admin, require_university_write
 from app.utils.university_utils import serialize_university
 
 
 def create_university_service(request: dict, db: Session, user_info: dict | None = None):
+    require_platform_admin(user_info)
     item = University(**request)
     db.add(item)
     db.commit()
@@ -48,6 +50,7 @@ def get_university_details_service(university_id: int, db: Session, user_info: d
 
 
 def update_university_service(university_id: int, request: dict, db: Session, user_info: dict | None = None):
+    require_university_write(db, user_info, university_id)
     item = db.query(University).filter(University.id == university_id).first()
     if item is None:
         raise HTTPException(status_code=404, detail="University not found")
@@ -67,6 +70,7 @@ def update_university_service(university_id: int, request: dict, db: Session, us
 
 
 def delete_university_service(university_id: int, db: Session, user_info: dict | None = None):
+    require_platform_admin(user_info)
     item = db.query(University).filter(University.id == university_id).first()
     if item is None:
         raise HTTPException(status_code=404, detail="University not found")

@@ -28,5 +28,8 @@ class Accommodation(Base):
 
     facilities = Column(JSON)
     is_available = Column(Boolean, default=True, nullable=False)
+    campus = Column(String(50))
+    price_period = Column(String(20))
+    contract_weeks = Column(Integer)
 
     university = relationship("University", back_populates="accommodations")

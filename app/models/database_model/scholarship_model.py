@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Date, ForeignKey, Integer, Numeric, String, Text
+from sqlalchemy import JSON, Column, Date, DateTime, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import relationship
 
 from database import Base
@@ -20,5 +20,11 @@ class Scholarship(Base):
     amount = Column(Numeric(10, 2))
     eligibility_criteria = Column(Text)
     deadline = Column(Date)
+    amount_type = Column(String(20))
+    eligible_fee_status = Column(String(20))
+    eligible_countries = Column(JSON)
+    degree_levels = Column(JSON)
+    opens_at = Column(DateTime)
+    application_url = Column(String(500))
 
     university = relationship("University", back_populates="scholarships")

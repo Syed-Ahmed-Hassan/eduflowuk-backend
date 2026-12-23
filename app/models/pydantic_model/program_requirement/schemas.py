@@ -11,6 +11,16 @@ class ProgramRequirementCreate(BaseModel):
     min_gpa: Decimal | None = None
     required_documents: dict[str, Any] | list[Any] | None = None
     english_language_required: bool | None = None
+    min_ielts_component: Decimal | None = None
+    min_degree_class: str | None = None
+    min_ucas_points: int | None = None
+    accepted_qualifications: dict[str, Any] | list[Any] | None = None
+    required_subjects: dict[str, Any] | list[Any] | None = None
+    atas_required: bool | None = None
+    interview_required: bool | None = None
+    notes: str | None = None
+    last_verified_at: datetime | None = None
+    source_url: str | None = None
 
 class ProgramRequirementUpdate(BaseModel):
     program_id: int | None = None
@@ -19,6 +29,16 @@ class ProgramRequirementUpdate(BaseModel):
     min_gpa: Decimal | None = None
     required_documents: dict[str, Any] | list[Any] | None = None
     english_language_required: bool | None = None
+    min_ielts_component: Decimal | None = None
+    min_degree_class: str | None = None
+    min_ucas_points: int | None = None
+    accepted_qualifications: dict[str, Any] | list[Any] | None = None
+    required_subjects: dict[str, Any] | list[Any] | None = None
+    atas_required: bool | None = None
+    interview_required: bool | None = None
+    notes: str | None = None
+    last_verified_at: datetime | None = None
+    source_url: str | None = None
 
 class ProgramRequirementOut(BaseModel):
     id: int

@@ -20,8 +20,29 @@ class Program(Base):
 
     title = Column(String(255), nullable=False)
     degree_level = Column(
-        Enum("bachelor", "master", "phd", name="program_degree_level_enum", native_enum=False)
+        Enum(
+            "foundation",
+            "bachelor",
+            "integrated-master",
+            "pgcert",
+            "pgdip",
+            "master",
+            "phd",
+            name="program_degree_level_enum",
+            native_enum=False,
+        )
     )
+    subject_area = Column(String(100))
+    campus = Column(
+        Enum("singleton-park", "bay", name="program_campus_enum", native_enum=False)
+    )
+    application_route = Column(
+        Enum("ucas", "direct", "partner", name="program_application_route_enum", native_enum=False)
+    )
+    ucas_code = Column(String(20))
+    course_url = Column(String(500))
+    fee_year = Column(String(20))
+    last_verified_at = Column(DateTime)
     mode = Column(
         Enum("full-time", "part-time", name="program_mode_enum", native_enum=False)
     )
@@ -43,4 +64,7 @@ class Program(Base):
     faculty = relationship("Faculty", back_populates="programs")
     requirements = relationship(
         "ProgramRequirement", back_populates="program", cascade="all, delete-orphan"
+    )
+    intakes = relationship(
+        "ProgramIntake", back_populates="program", cascade="all, delete-orphan"
     )

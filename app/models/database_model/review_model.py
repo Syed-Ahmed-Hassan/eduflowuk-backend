@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, Column, DateTime, ForeignKey, Integer, Text
+from sqlalchemy import Boolean, CheckConstraint, Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship
 
 from database import Base
@@ -22,5 +22,8 @@ class Review(Base):
     rating = Column(Integer)
     review_text = Column(Text)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    author_uuid = Column(String(36), index=True)
+    status = Column(String(20), default="pending", nullable=False)
+    is_verified_student = Column(Boolean, default=False, nullable=False)
 
     university = relationship("University", back_populates="reviews")

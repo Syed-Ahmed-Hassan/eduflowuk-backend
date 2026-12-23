@@ -11,6 +11,12 @@ class ScholarshipCreate(BaseModel):
     amount: Decimal | None = None
     eligibility_criteria: str | None = None
     deadline: date | None = None
+    amount_type: Literal['fixed', 'percent'] | None = None
+    eligible_fee_status: str | None = None
+    eligible_countries: dict[str, Any] | list[Any] | None = None
+    degree_levels: dict[str, Any] | list[Any] | None = None
+    opens_at: datetime | None = None
+    application_url: str | None = None
 
 class ScholarshipUpdate(BaseModel):
     university_id: int | None = None
@@ -19,6 +25,12 @@ class ScholarshipUpdate(BaseModel):
     amount: Decimal | None = None
     eligibility_criteria: str | None = None
     deadline: date | None = None
+    amount_type: Literal['fixed', 'percent'] | None = None
+    eligible_fee_status: str | None = None
+    eligible_countries: dict[str, Any] | list[Any] | None = None
+    degree_levels: dict[str, Any] | list[Any] | None = None
+    opens_at: datetime | None = None
+    application_url: str | None = None
 
 class ScholarshipOut(BaseModel):
     id: int

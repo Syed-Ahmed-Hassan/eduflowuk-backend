@@ -14,6 +14,9 @@ __pycache__/
 # MySQL volume/data
 mysql_data/
 
+# Private student document storage
+storage/
+
 # Alembic cache
 alembic/__pycache__/
 
